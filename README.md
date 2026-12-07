@@ -1,15 +1,23 @@
 # Before I Shill
 
 **A pre-campaign check for KOLs on Solana tokens, with a public onchain receipt.**
-Track: Analytics, Data & Media · CoinGecko × Superteam "Long Tail" hackathon (1 to 15 Dec 2026)
+Track: **Analytics, Data & Media** · CoinGecko × Superteam "Long Tail" hackathon (1 to 15 Dec 2026)
+Team: Perksia Herrn ([@BTC_Perksia](https://x.com/BTC_Perksia)) · Repo: https://github.com/btcperksia-crypto/before-i-shill
 
 KOLs and KOL managers get paid campaign offers for Solana tokens every week. Before putting your name on one, you want the same handful of facts every time: can the team still mint or freeze, how concentrated are holders, is the liquidity real, who is actually trading, and is the volume steady or one big push. Before I Shill pulls all of that from the CoinGecko API into one card, then lets you sign a Solana Memo transaction that records the report's hash, so your followers can verify *you checked before you posted*.
 
 It never says buy or sell, makes no price predictions, and is **not financial advice**. Flags use this tool's own thresholds and only say where to look closer.
 
-Data by [CoinGecko API](https://www.coingecko.com/en/api).
+Data by [CoinGecko API](https://www.coingecko.com/en/api). In the app, "Data by CoinGecko API" is shown in the footer of every page and at the bottom of every report card, including the report shown on the Verify page.
 
-![report card](docs/screenshots/02-jup-report-card.png)
+## Screenshots
+
+| | |
+|---|---|
+| ![JUP report card](docs/screenshots/02-jup-report-card.png) | ![BONK report card](docs/screenshots/05-bonk-report-card.png) |
+| JUP report card: 10 checks, 2 say "look closer" | BONK report card: different flags on a different token |
+| ![receipt panel](docs/screenshots/03-jup-receipt-panel.png) | ![verify page](docs/screenshots/06-verify-receipt.png) |
+| Receipt panel with the exact Memo text | Verify page: receipt read back from Solana (local validator) and re-hashed |
 
 ## What's in a check
 
@@ -30,7 +38,7 @@ Then the receipt: connect a wallet, sign one Memo transaction, get an explorer l
 Requires Node 20+ (tested on Node 24).
 
 ```bash
-git clone <repo> before-i-shill && cd before-i-shill
+git clone https://github.com/btcperksia-crypto/before-i-shill.git && cd before-i-shill
 npm install
 cp .env.example .env      # then put your key in .env (see below)
 npm run dev               # API on :8787, app on http://localhost:5173
@@ -63,6 +71,16 @@ npm run smoke                       # builds JUP and BONK reports from the API a
 npm run devnet-selftest -- <mint>   # report -> Memo tx with a throwaway keypair -> send -> verify (needs devnet SOL)
 SELFTEST_CLUSTER=localnet npm run devnet-selftest -- <mint>   # same, against solana-test-validator
 ```
+
+Receipts without devnet SOL (local validator, how the demo was recorded):
+
+```bash
+solana-test-validator --reset                       # Solana CLI, RPC on 127.0.0.1:8899
+SOLANA_CLUSTER=localnet npm start                   # app and verify page now use localnet
+SELFTEST_CLUSTER=localnet npm run devnet-selftest   # sends a real Memo receipt there and verifies it
+```
+
+There is no hosted version yet; a judge runs it locally with their own CoinGecko key in `.env`.
 
 ## How CoinGecko API is used
 
@@ -100,6 +118,15 @@ Devnet is the default; set `SOLANA_CLUSTER=mainnet-beta` for real receipts.
 ## What's new
 
 Everything here was built from 7 Dec 2026, during the hackathon. It is not based on a builder kit recipe; it shares no code with the kit.
+
+## Testing status
+
+What was tested and what was not, stated plainly:
+
+- **CoinGecko data:** all 10 endpoints return 200 on the Pro API (Analyst key); `npm run smoke` builds JUP and BONK reports end to end. See [TESTING.md](TESTING.md).
+- **Receipts:** real Memo transactions were sent and verified only on a local `solana-test-validator` (127.0.0.1:8899). The public devnet faucet refused scripted airdrops (HTTP 410, "faucet is closed"), so on devnet the identical Memo message was only simulated.
+- **Wallets:** signing with Phantom, Solflare or another browser wallet has **not** been tested; there is no wallet extension on the test machine. The receipt in the demo video was signed in the real UI by a headless Wallet Standard test signer with a throwaway key, on the local validator.
+- **Tamper check:** editing one number in a stored or pasted report makes the hash check fail (tested in the UI and through `/api/verify`).
 
 ## Limits
 
