@@ -3,6 +3,7 @@
 **A pre-campaign check for KOLs on Solana tokens, with a public onchain receipt.**
 Track: **Analytics, Data & Media** · CoinGecko × Superteam "Long Tail" hackathon (1 to 15 Dec 2026)
 Team: Perksia Herrn ([@BTC_Perksia](https://x.com/BTC_Perksia)) · Repo: https://github.com/btcperksia-crypto/before-i-shill
+Demo video (2 min 50 s, on X): https://x.com/BTC_Perksia/status/2131333026755854755
 
 KOLs and KOL managers get paid campaign offers for Solana tokens every week. Before putting your name on one, you want the same handful of facts every time: can the team still mint or freeze, how concentrated are holders, is the liquidity real, who is actually trading, and is the volume steady or one big push. Before I Shill pulls all of that from the CoinGecko API into one card, then lets you sign a Solana Memo transaction that records the report's hash, so your followers can verify *you checked before you posted*.
 
